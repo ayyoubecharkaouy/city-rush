@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://world/cities/el_jadida/roads.glb" id="1_roads"]
+[ext_resource type="Script" path="res://world/roads/map_camera.gd" id="2_camera"]
+
+[node name="CityRush" type="Node3D"]
+
+[node name="ElJadida" parent="." instance=ExtResource("1_roads")]
+
+[node name="MapCamera" type="Camera3D" parent="."]
+position = Vector3(0, 100, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+projection = 1
+current = true
+size = 1800.0
+script = ExtResource("2_camera")
+
+[node name="MapOverlay" type="CanvasLayer" parent="."]
+
+[node name="Location" type="Label" parent="MapOverlay"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 260.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.09, 0.16, 0.19, 1)
+theme_override_colors/font_outline_color = Color(0.9, 0.94, 0.92, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "El Jadida"
+
+[node name="Attribution" type="LinkButton" parent="MapOverlay"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -52.0
+offset_right = 355.0
+offset_bottom = -12.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.09, 0.16, 0.19, 1)
+theme_override_colors/font_outline_color = Color(0.9, 0.94, 0.92, 1)
+theme_override_constants/outline_size = 7
+text = "© OpenStreetMap contributors"
+uri = "https://www.openstreetmap.org/copyright"

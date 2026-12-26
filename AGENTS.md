@@ -8,7 +8,7 @@ Commencer par une course solo sur un petit parcours réel. Reporter le multijoue
 
 ## Choix techniques
 
-Décision du 26 décembre 2026. Utiliser ces choix par défaut pour les prochaines tâches. Consigner ici la version exacte du moteur dès son installation et mettre à jour les décisions si les mesures sur Android justifient un changement.
+Décision du 26 décembre 2026. Utiliser ces choix par défaut pour les prochaines tâches. Le projet utilise Godot 4.8 stable (6b1d9928d). Mettre à jour les décisions si les mesures sur Android justifient un changement.
 
 | Besoin | Choix |
 | --- | --- |
@@ -16,7 +16,7 @@ Décision du 26 décembre 2026. Utiliser ces choix par défaut pour les prochain
 | Jeu et IA | GDScript typé pour la conduite, les courses, les agents, la caméra et l’interface tactile. |
 | Rendu | Mobile avec Vulkan en priorité. Tester Compatibility avec OpenGL ES 3 sur les appareils qui le nécessitent. |
 | Modélisation | Blender pour les véhicules, façades et accessoires. Exporter en glTF 2.0 binaire (.glb). |
-| Cartographie | OpenStreetMap via Geofabrik, QGIS pour vérifier les données, Python avec GeoPandas et pyproj pour préparer les secteurs hors jeu. |
+| Cartographie | OpenStreetMap via Geofabrik, QGIS pour vérifier les données, Python avec osmium, pyproj, Shapely et trimesh pour préparer les secteurs hors jeu. |
 | Android | OpenJDK 17, Android SDK selon la documentation de la version de Godot, ADB et téléphone physique. APK de débogage pour les essais, AAB pour une future publication sur Google Play. |
 | Suivi | Git pour le code et les scènes. Garder les sources des données, les paramètres de conversion et les licences avec le projet. |
 
