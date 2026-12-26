@@ -20,6 +20,14 @@ Décision du 26 décembre 2026. Utiliser ces choix par défaut pour les prochain
 | Android | OpenJDK 17, Android SDK selon la documentation de la version de Godot, ADB et téléphone physique. APK de débogage pour les essais, AAB pour une future publication sur Google Play. |
 | Suivi | Git pour le code et les scènes. Garder les sources des données, les paramètres de conversion et les licences avec le projet. |
 
+## Organisation DevOps
+
+- Garder `main` stable. Pour chaque tâche, partir de `origin/main` à jour et créer une branche courte au nom explicite, par exemple `feat/traffic-lights`, `fix/vehicle-braking`, `docs/map-import` ou `ci/android-build`.
+- Faire des commits ciblés. Vérifier le diff, exécuter les contrôles disponibles et publier la branche sur `origin`. Ouvrir une pull request vers `main` avec le contexte, les résultats des tests et les éventuelles limites. Lier la tâche GitHub si elle existe.
+- Passer par une revue et attendre les contrôles requis avant fusion. Laisser la décision de fusion au responsable du projet, sauf instruction explicite. Après fusion, synchroniser `main` et supprimer la branche intégrée.
+- Dès que le projet Godot existe, automatiser les vérifications sur GitHub Actions pour les pull requests et les changements sur `main`. Commencer par l’import Godot en mode headless, la validation des scripts et les tests disponibles. Ajouter un export Android de débogage dès que la configuration le permet.
+- Pour les versions publiées, utiliser des tags `vMAJEUR.MINEUR.CORRECTIF` et des builds reproductibles. Conserver les clés de signature et les jetons hors du dépôt public, dans les secrets GitHub Actions. Réserver la publication à une étape explicitement autorisée.
+
 ## Pourquoi ce choix
 
 La machine actuelle sous Linux dispose d’environ 8 Go de RAM et d’un GPU Intel HD Graphics 620. Godot indique 4 Go de RAM au minimum pour son éditeur natif sur PC. Unity 6 recommande au moins 8 Go. Ces chiffres concernent l’éditeur. Le téléphone détermine le budget graphique du jeu.
