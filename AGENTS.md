@@ -6,6 +6,39 @@ City Rush est un jeu de course automobile en 3D pour Android. Les amis pourront 
 
 Commencer par une course solo sur un petit parcours réel. Reporter le multijoueur et le choix entre Bluetooth, Wi-Fi local et autres transports à une étape dédiée. Garder les commandes de conduite séparées de la simulation pour pouvoir fournir les mêmes entrées depuis un joueur local, une IA ou un futur client réseau.
 
+## Architecture du projet
+
+Organiser City Rush par fonctionnalité. Créer les dossiers à mesure que les fonctionnalités arrivent. Utiliser des noms de fichiers en snake_case. Placer les scènes, scripts et ressources spécifiques à une fonctionnalité dans le même dossier.
+
+```text
+city-rush/
+├── AGENTS.md
+├── game/                         # Racine Godot (res://)
+│   ├── project.godot
+│   ├── main.tscn                 # Assemble la partie
+│   ├── race/                     # Départ, checkpoints, chronomètre, arrivée
+│   ├── vehicles/                 # Physique, réglages et modèles des voitures
+│   ├── input/                    # Commandes tactiles et clavier
+│   ├── world/
+│   │   ├── roads/                # Voies, intersections et feux
+│   │   ├── streaming/            # Chargement des secteurs
+│   │   └── cities/el_jadida/     # Secteurs et données propres à la ville
+│   ├── traffic/                  # Conduite des véhicules autonomes
+│   ├── pedestrians/              # Navigation et traversées
+│   ├── police/                   # Patrouilles et poursuites
+│   ├── ui/                       # Affichage en course et menus
+│   └── tests/                    # Scènes et scripts de validation
+├── tools/maps/                   # Préparation des données géographiques
+└── .github/workflows/            # Contrôles et builds Android
+```
+
+- Dans `vehicles/`, garder ensemble `car.tscn`, `car.gd` et les réglages de la voiture. Le contrôleur reçoit la direction, l’accélération et le freinage. Les commandes tactiles et les pilotes autonomes fournissent ces mêmes valeurs. Le futur réseau pourra utiliser cette interface.
+- Dans `world/`, partager le chargement et les règles de circulation entre les villes. Placer les tracés, repères et secteurs propres à chaque ville dans son dossier. Garder les données OSM brutes et les outils hors de `game/` pour limiter les imports de Godot.
+- Utiliser `main.tscn` pour connecter les scènes. Transmettre les références nécessaires aux composants et utiliser des signaux pour les événements comme le passage d’un checkpoint. Réserver les autoloads aux services qui doivent persister entre scènes.
+- Pour le prototype, commencer par une voiture, les commandes et une piste d’essai dans `world/`. Ajouter les autres modules quand le jeu en a besoin.
+
+[Organisation des fichiers](https://docs.godotengine.org/en/stable/tutorials/best_practices/project_organization.html) · [Organisation des scènes](https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html)
+
 ## Choix techniques
 
 Décision du 26 décembre 2026. Utiliser ces choix par défaut pour les prochaines tâches. Consigner ici la version exacte du moteur dès son installation et mettre à jour les décisions si les mesures sur Android justifient un changement.
